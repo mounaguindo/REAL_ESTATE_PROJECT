@@ -1,0 +1,499 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- HERO SLIDER -->
+
+<div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+
+    <div class="carousel-inner">
+
+        <!-- SLIDE 1 -->
+
+        <div class="carousel-item active">
+
+            <div class="hero-slide slide-1">
+
+                <div class="overlay"></div>
+
+                <div class="container hero-content text-center text-white">
+
+                    <h1 class="display-2 fw-bold animate-title">
+
+                        Trouvez Votre Maison Idéale au Mali
+
+                    </h1>
+
+                    <p class="lead fs-3 mt-4">
+
+                        Bamako • Sikasso • Ségou • Kayes • Mopti
+
+                    </p>
+
+                    <div class="mt-5">
+
+                        <a href="{% url 'home' %}"
+                           class="btn btn-warning btn-lg rounded-pill px-5 py-3 fw-bold shadow-lg me-3">
+
+                            Explorer les Biens
+
+                        </a>
+
+                        <a href="{% url 'choose_role' %}"
+                           class="btn btn-outline-light btn-lg rounded-pill px-5 py-3">
+
+                            Créer un Compte
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SLIDE 2 -->
+
+        <div class="carousel-item">
+
+            <div class="hero-slide slide-2">
+
+                <div class="overlay"></div>
+
+                <div class="container hero-content text-center text-white">
+
+                    <h1 class="display-2 fw-bold animate-title">
+
+                        Des Propriétés Modernes et Sécurisées
+
+                    </h1>
+
+                    <p class="lead fs-3 mt-4">
+
+                        Appartements • Villas • Terrains • Magasins
+
+                    </p>
+
+                    <div class="mt-5">
+
+                        <a href="{% url 'home' %}"
+                           class="btn btn-warning btn-lg rounded-pill px-5 py-3 fw-bold shadow-lg">
+
+                            Découvrir Maintenant
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SLIDE 3 -->
+
+        <div class="carousel-item">
+
+            <div class="hero-slide slide-3">
+
+                <div class="overlay"></div>
+
+                <div class="container hero-content text-center text-white">
+
+                    <h1 class="display-2 fw-bold animate-title">
+
+                        Publiez Vos Biens Facilement
+
+                    </h1>
+
+                    <p class="lead fs-3 mt-4">
+
+                        Rejoignez notre communauté immobilière malienne
+
+                    </p>
+
+                    <div class="mt-5">
+
+                        <a href="{% url 'choose_role' %}"
+                           class="btn btn-success btn-lg rounded-pill px-5 py-3 fw-bold shadow-lg">
+
+                            Devenir Propriétaire
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CONTROLS -->
+
+    <button class="carousel-control-prev"
+            type="button"
+            data-bs-target="#heroCarousel"
+            data-bs-slide="prev">
+
+        <span class="carousel-control-prev-icon"></span>
+
+    </button>
+
+    <button class="carousel-control-next"
+            type="button"
+            data-bs-target="#heroCarousel"
+            data-bs-slide="next">
+
+        <span class="carousel-control-next-icon"></span>
+
+    </button>
+
+</div>
+
+<!-- FEATURES -->
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+
+        <h2 class="display-4 fw-bold text-dark">
+
+            Pourquoi Choisir Notre Plateforme ?
+
+        </h2>
+
+        <p class="lead text-muted mt-3">
+
+            Une expérience immobilière moderne adaptée au Mali
+
+        </p>
+
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-4 mb-4">
+
+            <div class="feature-card card border-0 shadow-lg rounded-5 p-4 text-center h-100">
+
+                <div class="icon-box">
+
+                    🏠
+
+                </div>
+
+                <h3 class="fw-bold mt-4">
+
+                    Logements Premium
+
+                </h3>
+
+                <p class="text-muted">
+
+                    Découvrez des biens modernes et accessibles partout au Mali.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4 mb-4">
+
+            <div class="feature-card card border-0 shadow-lg rounded-5 p-4 text-center h-100">
+
+                <div class="icon-box">
+
+                    👨‍👩‍👧
+
+                </div>
+
+                <h3 class="fw-bold mt-4">
+
+                    Ambiance Familiale
+
+                </h3>
+
+                <p class="text-muted">
+
+                    Trouvez des maisons adaptées aux familles maliennes.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4 mb-4">
+
+            <div class="feature-card card border-0 shadow-lg rounded-5 p-4 text-center h-100">
+
+                <div class="icon-box">
+
+                    🇲🇱
+
+                </div>
+
+                <h3 class="fw-bold mt-4">
+
+                    100% Malien
+
+                </h3>
+
+                <p class="text-muted">
+
+                    Une plateforme pensée pour les réalités du Mali.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SECTION STATS -->
+
+<div class="stats-section py-5">
+
+    <div class="container">
+
+        <div class="row text-center text-white">
+
+            <div class="col-md-3 mb-4">
+
+                <h2 class="display-3 fw-bold">
+
+                    500+
+
+                </h2>
+
+                <p class="lead">
+
+                    Propriétés
+
+                </p>
+
+            </div>
+
+            <div class="col-md-3 mb-4">
+
+                <h2 class="display-3 fw-bold">
+
+                    120+
+
+                </h2>
+
+                <p class="lead">
+
+                    Propriétaires
+
+                </p>
+
+            </div>
+
+            <div class="col-md-3 mb-4">
+
+                <h2 class="display-3 fw-bold">
+
+                    300+
+
+                </h2>
+
+                <p class="lead">
+
+                    Clients
+
+                </p>
+
+            </div>
+
+            <div class="col-md-3 mb-4">
+
+                <h2 class="display-3 fw-bold">
+
+                    🇲🇱
+
+                </h2>
+
+                <p class="lead">
+
+                    Plateforme Malienne
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+
+.carousel-item{
+
+    height:100vh;
+
+}
+
+.hero-slide{
+
+    position:relative;
+
+    height:100vh;
+
+    background-size:cover;
+
+    background-position:center;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+.slide-1{
+
+    background-image:url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=1600&auto=format&fit=crop');
+
+}
+
+.slide-2{
+
+    background-image:url('https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=1600&auto=format&fit=crop');
+
+}
+
+.slide-3{
+
+    background-image:url('https://images.unsplash.com/photo-1570129477492-45c003edd2be?q=80&w=1600&auto=format&fit=crop');
+
+}
+
+.overlay{
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100%;
+
+    background:linear-gradient(
+        rgba(0,0,0,0.7),
+        rgba(0,0,0,0.5)
+    );
+
+}
+
+.hero-content{
+
+    position:relative;
+
+    z-index:2;
+
+}
+
+.animate-title{
+
+    animation:slideDown 1.5s ease;
+
+}
+
+@keyframes slideDown{
+
+    from{
+
+        opacity:0;
+        transform:translateY(-50px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+
+    }
+
+}
+
+.feature-card{
+
+    transition:0.5s;
+
+    overflow:hidden;
+
+}
+
+.feature-card:hover{
+
+    transform:translateY(-15px) scale(1.03);
+
+    background:linear-gradient(135deg,#198754,#ffc107);
+
+    color:white;
+
+}
+
+.feature-card:hover p{
+
+    color:white !important;
+
+}
+
+.icon-box{
+
+    font-size:60px;
+
+}
+
+.stats-section{
+
+    background:linear-gradient(
+        135deg,
+        #198754,
+        #0d6efd,
+        #ffc107
+    );
+
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon{
+
+    width:4rem;
+    height:4rem;
+
+}
+
+.btn{
+
+    transition:0.4s;
+
+}
+
+.btn:hover{
+
+    transform:scale(1.05);
+
+}
+
+</style>
+
+{% endblock %}

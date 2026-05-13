@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-5">
+
+        <div>
+
+            <h1 class="fw-bold">
+
+                Tableau de Bord
+
+            </h1>
+
+            <p class="text-muted">
+
+                Gérez vos biens immobiliers
+
+            </p>
+
+        </div>
+
+        <a href="{% url 'create_property' %}"
+           class="btn btn-warning btn-lg rounded-pill">
+
+            <i class="bi bi-plus-circle"></i>
+
+            Ajouter un Bien
+
+        </a>
+
+    </div>
+
+    <div class="row">
+
+        {% for property in properties %}
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card border-0 shadow-lg rounded-4 h-100">
+
+                <div class="card-body">
+
+                    <h3 class="fw-bold">
+
+                        {{ property.title }}
+
+                    </h3>
+
+                    <p class="text-muted">
+
+                        {{ property.city }}
+
+                    </p>
+
+                    <h4 class="text-warning">
+
+                        {{ property.price }} FCFA
+
+                    </h4>
+
+                    <a href="{% url 'property_detail' property.id %}"
+                       class="btn btn-dark rounded-pill mt-3">
+
+                        Voir
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12">
+
+            <div class="alert alert-warning rounded-4">
+
+                Aucun bien publié.
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

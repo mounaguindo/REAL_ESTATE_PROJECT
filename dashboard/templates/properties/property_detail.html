@@ -1,0 +1,607 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+
+<div class="position-relative overflow-hidden hero-section mb-5">
+
+    {% if property.image %}
+        <img src="{{ property.image.url }}"
+             class="hero-image w-100">
+    {% else %}
+        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1600&auto=format&fit=crop"
+             class="hero-image w-100">
+    {% endif %}
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content text-center text-white">
+
+        <span class="badge-custom mb-4">
+
+            Immobilier Mali 🇲🇱
+
+        </span>
+
+        <h1 class="display-3 fw-bold animate-title">
+
+            {{ property.title }}
+
+        </h1>
+
+        <p class="lead fs-3 mt-3">
+
+            <i class="bi bi-geo-alt-fill"></i>
+
+            {{ property.city }}
+
+        </p>
+
+        <div class="mt-4">
+
+            <span class="price-badge">
+
+                {{ property.price }} FCFA
+
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="container">
+
+    <div class="row g-5">
+
+        <!-- LEFT SIDE -->
+
+        <div class="col-lg-8">
+
+            <!-- DESCRIPTION -->
+
+            <div class="card custom-card p-5 mb-5">
+
+                <h2 class="section-title">
+
+                    Description du Bien
+
+                </h2>
+
+                <p class="description-text">
+
+                    {{ property.description }}
+
+                </p>
+
+            </div>
+
+            <!-- FEATURES -->
+
+            <div class="card custom-card p-5 mb-5">
+
+                <h2 class="section-title mb-5">
+
+                    Caractéristiques
+
+                </h2>
+
+                <div class="row g-4">
+
+                    <div class="col-md-4">
+
+                        <div class="feature-box">
+
+                            <i class="bi bi-door-open-fill feature-icon"></i>
+
+                            <h3>
+
+                                {{ property.bedrooms }}
+
+                            </h3>
+
+                            <p>
+
+                                Chambres
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <div class="feature-box">
+
+                            <i class="bi bi-droplet-fill feature-icon"></i>
+
+                            <h3>
+
+                                {{ property.bathrooms }}
+
+                            </h3>
+
+                            <p>
+
+                                Salles de bain
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <div class="feature-box">
+
+                            <i class="bi bi-building-fill feature-icon"></i>
+
+                            <h3>
+
+                                {{ property.property_type }}
+
+                            </h3>
+
+                            <p>
+
+                                Type
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- GALLERY -->
+
+            <div class="card custom-card p-5 mb-5">
+
+                <h2 class="section-title mb-4">
+
+                    Galerie Photos
+
+                </h2>
+
+                <div class="row g-4">
+
+                    {% if property.image %}
+
+                    <div class="col-md-12">
+
+                        <img src="{{ property.image.url }}"
+                             class="gallery-img w-100">
+
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+
+        <div class="col-lg-4">
+
+            <!-- OWNER CARD -->
+
+            <div class="card custom-card p-5 sticky-top owner-card">
+
+                <div class="text-center">
+
+                    <div class="owner-avatar">
+
+                        {{ property.owner.username|first|upper }}
+
+                    </div>
+
+                    <h3 class="fw-bold mt-4">
+
+                        {{ property.owner.username }}
+
+                    </h3>
+
+                    <p class="text-muted">
+
+                        Propriétaire vérifié
+
+                    </p>
+
+                </div>
+
+                <hr class="my-4">
+
+                <div class="d-grid gap-3">
+
+                    <a href="https://wa.me/22370000000"
+                       class="btn btn-success btn-lg rounded-pill">
+
+                        <i class="bi bi-whatsapp"></i>
+
+                        WhatsApp
+
+                    </a>
+
+                    <a href="tel:+22370000000"
+                       class="btn btn-dark btn-lg rounded-pill">
+
+                        <i class="bi bi-telephone-fill"></i>
+
+                        Appeler
+
+                    </a>
+
+                </div>
+
+                <!-- DELETE BUTTON -->
+
+                {% if request.user == property.owner or request.user.is_superuser %}
+
+                <div class="mt-4 d-grid">
+
+                    <a href="{% url 'delete_property' property.id %}"
+                       class="btn btn-danger rounded-pill">
+
+                        <i class="bi bi-trash-fill"></i>
+
+                        Supprimer le Bien
+
+                    </a>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+            <!-- QUICK INFO -->
+
+            <div class="card custom-card p-4 mt-4">
+
+                <h4 class="fw-bold mb-4">
+
+                    Informations Rapides
+
+                </h4>
+
+                <ul class="list-group list-group-flush">
+
+                    <li class="list-group-item d-flex justify-content-between">
+
+                        <span>Ville</span>
+
+                        <strong>{{ property.city }}</strong>
+
+                    </li>
+
+                    <li class="list-group-item d-flex justify-content-between">
+
+                        <span>Type</span>
+
+                        <strong>{{ property.property_type }}</strong>
+
+                    </li>
+
+                    <li class="list-group-item d-flex justify-content-between">
+
+                        <span>Disponibilité</span>
+
+                        <strong class="text-success">
+
+                            Disponible
+
+                        </strong>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- CTA SECTION -->
+
+<div class="container mt-5 mb-5">
+
+    <div class="cta-section text-center">
+
+        <h2 class="display-5 fw-bold mb-4">
+
+            Trouvez votre futur logement au Mali 🇲🇱
+
+        </h2>
+
+        <p class="lead mb-4">
+
+            Bamako, Sikasso, Ségou, Mopti et partout au Mali.
+
+        </p>
+
+        <a href="{% url 'home' %}"
+           class="btn btn-warning btn-lg rounded-pill px-5 py-3 fw-bold">
+
+            Explorer d'autres biens
+
+        </a>
+
+    </div>
+
+</div>
+
+<!-- CUSTOM CSS -->
+
+<style>
+
+body{
+
+    background:#f7f1e8;
+
+}
+
+/* HERO */
+
+.hero-section{
+
+    height:650px;
+    border-radius:30px;
+    position:relative;
+
+}
+
+.hero-image{
+
+    height:650px;
+    object-fit:cover;
+    filter:brightness(55%);
+
+}
+
+.hero-overlay{
+
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        rgba(0,0,0,0.4),
+        rgba(0,0,0,0.6)
+    );
+
+}
+
+.hero-content{
+
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    z-index:10;
+    width:100%;
+
+}
+
+.badge-custom{
+
+    background:#c89b3c;
+    color:white;
+    padding:12px 28px;
+    border-radius:50px;
+    font-weight:bold;
+    font-size:16px;
+
+}
+
+.price-badge{
+
+    background:white;
+    color:#3b2a1d;
+    padding:18px 35px;
+    border-radius:50px;
+    font-size:28px;
+    font-weight:bold;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+
+}
+
+/* CARDS */
+
+.custom-card{
+
+    border:none;
+    border-radius:30px;
+    background:white;
+    box-shadow:0 10px 40px rgba(0,0,0,0.08);
+
+}
+
+.custom-card:hover{
+
+    transform:translateY(-5px);
+    transition:0.4s;
+
+}
+
+/* TITLES */
+
+.section-title{
+
+    font-weight:800;
+    color:#3b2a1d;
+    margin-bottom:25px;
+
+}
+
+.description-text{
+
+    line-height:2;
+    font-size:18px;
+    color:#555;
+
+}
+
+/* FEATURES */
+
+.feature-box{
+
+    background:#f8f4ec;
+    border-radius:25px;
+    padding:40px 20px;
+    text-align:center;
+    transition:0.4s;
+
+}
+
+.feature-box:hover{
+
+    background:#3b2a1d;
+    color:white;
+    transform:translateY(-10px);
+
+}
+
+.feature-icon{
+
+    font-size:55px;
+    color:#c89b3c;
+    margin-bottom:20px;
+
+}
+
+/* GALLERY */
+
+.gallery-img{
+
+    height:500px;
+    object-fit:cover;
+    border-radius:25px;
+    transition:0.5s;
+
+}
+
+.gallery-img:hover{
+
+    transform:scale(1.02);
+
+}
+
+/* OWNER */
+
+.owner-avatar{
+
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    background:#c89b3c;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:50px;
+    font-weight:bold;
+    margin:auto;
+    box-shadow:0 10px 20px rgba(0,0,0,0.2);
+
+}
+
+/* CTA */
+
+.cta-section{
+
+    background:#3b2a1d;
+    color:white;
+    padding:80px 40px;
+    border-radius:35px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.15);
+
+}
+
+/* BUTTONS */
+
+.btn-warning{
+
+    background:#c89b3c;
+    border:none;
+    color:white;
+
+}
+
+.btn-warning:hover{
+
+    background:#b3872f;
+
+}
+
+/* ANIMATION */
+
+.animate-title{
+
+    animation:fadeDown 1.5s ease;
+
+}
+
+@keyframes fadeDown{
+
+    from{
+
+        opacity:0;
+        transform:translateY(-40px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+
+    }
+
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .hero-section{
+
+        height:500px;
+
+    }
+
+    .hero-image{
+
+        height:500px;
+
+    }
+
+    .display-3{
+
+        font-size:40px;
+
+    }
+
+    .price-badge{
+
+        font-size:20px;
+
+    }
+
+}
+
+</style>
+
+{% endblock %}

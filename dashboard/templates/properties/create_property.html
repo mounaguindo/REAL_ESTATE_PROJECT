@@ -1,0 +1,434 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+
+<div class="position-relative rounded-4 overflow-hidden shadow-lg mb-5">
+
+    <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=1600&auto=format&fit=crop"
+         class="w-100"
+         style="height:450px; object-fit:cover; filter:brightness(45%);">
+
+    <div class="position-absolute top-50 start-50 translate-middle text-center text-white w-100 px-3">
+
+        <span class="badge bg-warning text-dark px-4 py-2 rounded-pill mb-4 fs-6 shadow">
+
+            Publication Premium
+
+        </span>
+
+        <h1 class="display-3 fw-bold animate-title">
+
+            Ajouter un Logement
+
+        </h1>
+
+        <p class="lead fs-4">
+
+            Publiez votre bien et trouvez rapidement des clients.
+
+        </p>
+
+    </div>
+
+</div>
+
+<!-- FORM SECTION -->
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-10">
+
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+
+            <div class="row g-0">
+
+                <!-- LEFT SIDE -->
+
+                <div class="col-lg-5 bg-dark text-white p-5 d-flex flex-column justify-content-center">
+
+                    <h2 class="fw-bold mb-4">
+
+                        Pourquoi publier ici ?
+
+                    </h2>
+
+                    <div class="mb-4">
+
+                        <h5>
+
+                            <i class="bi bi-check-circle-fill text-warning"></i>
+                            Grande visibilité
+
+                        </h5>
+
+                        <p class="text-light">
+
+                            Touchez des milliers de clients potentiels.
+
+                        </p>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <h5>
+
+                            <i class="bi bi-check-circle-fill text-warning"></i>
+                            Interface moderne
+
+                        </h5>
+
+                        <p class="text-light">
+
+                            Présentez vos biens avec des images attractives.
+
+                        </p>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <h5>
+
+                            <i class="bi bi-check-circle-fill text-warning"></i>
+                            Publication rapide
+
+                        </h5>
+
+                        <p class="text-light">
+
+                            Ajoutez votre bien en quelques minutes.
+
+                        </p>
+
+                    </div>
+
+                    <div class="mt-5 text-center">
+
+                        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1200&auto=format&fit=crop"
+                             class="img-fluid rounded-4 shadow">
+
+                    </div>
+
+                </div>
+
+                <!-- RIGHT SIDE -->
+
+                <div class="col-lg-7 p-5">
+
+                    <h2 class="fw-bold mb-4">
+
+                        Informations du Bien
+
+                    </h2>
+
+                    <form method="POST" enctype="multipart/form-data">
+
+                        {% csrf_token %}
+
+                        <!-- TITLE -->
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-bold">
+
+                                Titre du logement
+
+                            </label>
+
+                            {{ form.title }}
+
+                        </div>
+
+                        <!-- DESCRIPTION -->
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-bold">
+
+                                Description
+
+                            </label>
+
+                            {{ form.description }}
+
+                        </div>
+
+                        <!-- TYPE -->
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-bold">
+
+                                Type de bien
+
+                            </label>
+
+                            {{ form.property_type }}
+
+                        </div>
+
+                        <!-- PRICE -->
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-bold">
+
+                                Prix
+
+                            </label>
+
+                            {{ form.price }}
+
+                        </div>
+
+                        <!-- CITY -->
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-bold">
+
+                                Ville
+
+                            </label>
+
+                            {{ form.city }}
+
+                        </div>
+
+                        <!-- ADDRESS -->
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-bold">
+
+                                Adresse
+
+                            </label>
+
+                            {{ form.address }}
+
+                        </div>
+
+                        <!-- BEDROOMS -->
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-bold">
+
+                                    Chambres
+
+                                </label>
+
+                                {{ form.bedrooms }}
+
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-bold">
+
+                                    Salles de bain
+
+                                </label>
+
+                                {{ form.bathrooms }}
+
+                            </div>
+
+                        </div>
+
+                        <!-- AREA -->
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-bold">
+
+                                Surface
+
+                            </label>
+
+                            {{ form.area }}
+
+                        </div>
+
+                        <!-- AVAILABLE -->
+
+                        <div class="mb-4 form-check">
+
+                            {{ form.available }}
+
+                            <label class="form-check-label fw-bold">
+
+                                Disponible
+
+                            </label>
+
+                        </div>
+
+                        <!-- SUBMIT -->
+
+                        <div class="d-grid mt-5">
+
+                            <button class="btn btn-warning btn-lg rounded-pill fw-bold shadow py-3">
+
+                                <i class="bi bi-cloud-upload-fill"></i>
+
+                                Publier le Logement
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FEATURES -->
+
+<div class="row mt-5 text-center">
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card border-0 shadow-lg rounded-4 p-5 h-100 feature-box">
+
+            <i class="bi bi-megaphone-fill feature-icon"></i>
+
+            <h4 class="fw-bold mt-4">
+
+                Visibilité Maximale
+
+            </h4>
+
+            <p class="text-muted">
+
+                Vos annonces seront visibles partout.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card border-0 shadow-lg rounded-4 p-5 h-100 feature-box">
+
+            <i class="bi bi-camera-fill feature-icon"></i>
+
+            <h4 class="fw-bold mt-4">
+
+                Galerie Moderne
+
+            </h4>
+
+            <p class="text-muted">
+
+                Ajoutez des images et vidéos attractives.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card border-0 shadow-lg rounded-4 p-5 h-100 feature-box">
+
+            <i class="bi bi-phone-fill feature-icon"></i>
+
+            <h4 class="fw-bold mt-4">
+
+                Contact Rapide
+
+            </h4>
+
+            <p class="text-muted">
+
+                Recevez directement les demandes clients.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- CUSTOM CSS -->
+
+<style>
+
+.animate-title{
+    animation: slideDown 1.5s ease;
+}
+
+@keyframes slideDown{
+
+    from{
+        opacity:0;
+        transform:translateY(-50px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+.feature-box{
+    transition:0.4s;
+}
+
+.feature-box:hover{
+    transform:translateY(-10px);
+    background:black;
+    color:white;
+}
+
+.feature-icon{
+    font-size:60px;
+    color:#ffc107;
+}
+
+input,
+textarea,
+select{
+    border-radius:15px !important;
+    padding:14px !important;
+    border:1px solid #ddd !important;
+    box-shadow:none !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+    border-color:#ffc107 !important;
+    box-shadow:0 0 15px rgba(255,193,7,0.3) !important;
+}
+
+.card{
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+</style>
+
+{% endblock %}
